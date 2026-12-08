@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make a Wish</title>
+
+  <!-- Fonts: Bagel Fat One (headings) and Nunito (body text) -->
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 20px;
+      background: #ffd23f;   /* yellow shows only if the photo is missing */
+      color: #2b1b4a;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* ---------- PHOTO BACKGROUND ---------- */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(rgba(43, 27, 74, 0.55), rgba(43, 27, 74, 0.55)),  /* dark tint: 0.3 = clearer photo, 0.7 = darker */
+        url('photo.png') center 35% / cover no-repeat;
+    }
+
+    h1 {
+      font-family: 'Bagel Fat One', cursive;
+      font-weight: 400;
+      font-size: clamp(40px, 11vw, 72px);
+      line-height: 1.05;
+      text-align: center;
+      margin: 0 0 8px;
+      color: #ffffff;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    p.sub {
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      margin: 0;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ---------- Cake ---------- */
+    .cake { margin-top: 60px; cursor: pointer; position: relative; }
+    .layer { margin: 0 auto; border: 3px solid #2b1b4a; border-radius: 14px; }
+    .top    { width: 130px; height: 56px; background: #fff6e0; }
+    .middle { width: 200px; height: 64px; background: #1fb5a8; margin-top: -3px; }
+    .bottom { width: 270px; height: 76px; background: #ff5d8f; margin-top: -3px; }
+
+    /* ---------- Candles ---------- */
+    .candles {
+      position: absolute; top: -40px; left: 0; right: 0;
+      display: flex; justify-content: center; gap: 28px;
+    }
+    .candle {
+      position: relative; width: 12px; height: 40px;
+      background: #ff5d8f; border: 2px solid #2b1b4a;
+    }
+    .flame {
+      position: absolute; left: 50%; bottom: 100%; margin-left: -8px;
+      width: 16px; height: 26px;
+      background: orange;
+      border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+      transform-origin: bottom center;
+      animation: flicker .5s infinite alternate;
+      transition: transform .4s, opacity .4s;
+    }
+    @keyframes flicker {
+      from { transform: scale(1) rotate(-3deg); }
+      to   { transform: scale(.9, 1.1) rotate(3deg); }
+    }
+
+    /* When the candles are blown out */
+    .out .flame { animation: none; transform: scale(0); opacity: 0; }
+
+    /* ---------- Message card ---------- */
+    .card {
+      width: min(520px, 100%);
+      margin-top: 40px;
+      padding: 24px 28px;
+      background: #fff6e0;
+      border: 3px solid #2b1b4a;
+      border-radius: 18px;
+      box-shadow: 8px 8px 0 #2b1b4a;
+      font-size: 19px;
+      line-height: 1.6;
+      opacity: 0;
+      transform: translateY(30px) rotate(-2deg);
+      transition: opacity .6s .5s, transform .6s .5s;
+    }
+    .card h2 {
+      font-family: 'Bagel Fat One', cursive;
+      font-weight: 400;
+      font-size: 32px;
+      margin: 0 0 10px;
+    }
+    .card p { margin: 0 0 12px; }
+    .card .from { font-weight: 700; text-align: right; }
+    .out .card { opacity: 1; transform: none; }
+
+    /* ---------- Confetti layer ---------- */
+    canvas { position: fixed; inset: 0; pointer-events: none; }
+  </style>
+</head>
+
+<body>
+  <h1 id="title">Make a wish Baby…</h1>
+  <p class="sub">Tap the cake to blow out the candles</p>
+
+  <div class="cake" id="cake">
+    <div class="candles">
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+    </div>
+    <div class="layer top"></div>
+    <div class="layer middle"></div>
+    <div class="layer bottom"></div>
+  </div>
+
+  <!-- YOUR MESSAGE -->
+  <div class="card">
+    <h2>Dear Baby, Wifey, Yeobo</h2>
+    <p>HELLO THERE MY BABY NURSE, HMMM THIS IS THE DAY, YOUR DAY MY BABY I WOULD LIKE TO SAY A HAPPY HAPPY BIRTHDAY TO MY BELOVED BABY GIRL.</p>
+    <p>FIRST OF ALL I WOULD LIKE TO SAY A THANK YOU SO MUCH MY BABY FOR EVERYTHING YOU DID TO ME MY BABY, AND I WISH THAT YOU HAVE A NICE DAY TODAY MY BABY, DAPAT KA HAPPY RN BABY KAY IT'S YOUR DAY BABY KO.</p>
+    <p>AND I ALWAYS REMEMBER THAT YOU HAVE ME MY BABY ALWAYS BY YOUR SIDE MY BABY, EVEN IF IT'S YOUR UPS AND DOWN BABY, AND ALWAYS KA NAA SA AKONG PRAYER BABY I KNOW THAT YOU KNOW HOW MUCH I LOVE YOU BABY KO, AND UNTA NAA IMONG FAMILY TOMORROW BABY, DEPENDE RA SAD NILA OG NAA SILA BABY, PERO DESPITE OF THAT OG WALA BABY I'M HERE RAJUD ALWAYS BABY FOR YOU AYAW KA SAD BABY HA KAY MA SAD POD KO, I KNOW HOW BRAVE YOU ARE MY BABY, LIKOD ANANG PAG KA CRYBABY OG YOURS BABY I KNOW DAGHAN KAY GI FIGHT NGA BATTLES BABY, THAT'S WHY SAYO AKO BABY DILI RA TUNGOD ANA BECAUSE IT'S YOU MY BABY, IKAW NA GUD NA MWHEHEHE I LOVE YOU SO SO SO MUCH MUCH MUCHH MY BABY GIRL, GI WRITE NI NAKO NGA LETTER BABY PAG ULI BABY.</p>
+    <p>TO MY GORGEOUS GIRLFRIEND AND PRETTY NURSE HARDWORKING BABY, I WOULD LIKE TO SAY A HAPPY HAPPY HAPPY HAPPY HAPPY BIRTHDAY TO YOU MY BABYYYYYY ❤️🥺JUST ALWAYS REMEMBER BABY NA YOU HAVE ME ALWAYS MY BABY GIRL, MWAPSSS I LOVE YOU SO MUCH MY BABY GIRL, I WISH YOU A GOOD LUCK MY BABYGIRL AND LASTLY PARA SA IMONG UMAABOT NGA BOARD EXAM BABY MANIFESTING 1ST TAKE RA NMO BABY, SALIG KAAYO KO NIMO BABY KO, KAYA KAAYO NA NMO BABY, MAONG SALIGI JUD ALWAYS IMONG SELF BABY HA KAY WE'RE HERE ALWAYS TRUSTING YOU ALWAYS MY BABY DILI RA AKO IMONG FAMS AND FRIENDS BABY, ONCE AGAIN BABY I WOULD LIKE TO SAY A HAPPY HAPPY HAPPY HAPPY HAPPY HAPPY HAPPY BIRTHDAY TO MY BABY GIRL WIFEYYYY COLLEN🫶🥺❤️</p>
+    <p class="from">NAG MAMAHAL, HUBBY MAEL🥺</p>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <script>
+    const cake = document.getElementById('cake');
+
+    // ---------- Confetti ----------
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    const colors = ['#ff5d8f', '#1fb5a8', '#2b1b4a', '#ffffff', '#ff8a3d'];
+    let pieces = [];
+
+    function burst() {
+      for (let i = 0; i < 150; i++) {
+        pieces.push({
+          x: canvas.width / 2,
+          y: canvas.height * 0.4,
+          vx: (Math.random() - 0.5) * 16,
+          vy: Math.random() * -14 - 4,
+          size: 6 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+      draw();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of pieces) {
+        p.vy += 0.35;
+        p.x += p.vx;
+        p.y += p.vy;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size * 1.5);
+      }
+      pieces = pieces.filter(p => p.y < canvas.height + 20);
+      if (pieces.length) requestAnimationFrame(draw);
+    }
+
+    // ---------- Click the cake ----------
+    cake.addEventListener('click', function () {
+      if (document.body.classList.contains('out')) return;
+      document.body.classList.add('out');
+      document.getElementById('title').textContent = 'Happy Birthday! Wifey ko.';
+      burst();
+    });
+  </script>
+</body>
+</html>
